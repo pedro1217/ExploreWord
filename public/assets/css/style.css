@@ -1,0 +1,95 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.hero {
+    background: linear-gradient(135deg, #0878d1, #003b73);
+    color: white;
+    padding: 110px 20px;
+}
+
+.hero h1 {
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+footer {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 70px 15px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+
+
+.hotel-card .card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+
+.hotel-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.hotel-card .btn {
+    margin-top: auto;
+}
+
+.hotel-card .card {
+    overflow: hidden;
+}
+
+
+.pacote-card .card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+
+.pacote-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.pacote-card .btn {
+    margin-top: auto;
+}
+
+.pacote-card .card {
+    overflow: hidden;
+}
