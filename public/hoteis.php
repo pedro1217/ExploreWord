@@ -1,4 +1,38 @@
 
+<?php
+session_start();
+require_once __DIR__ . '/../config/conexao.php';
+
+$sql = "
+    SELECT
+        h.id,
+        h.nome,
+        h.descricao,
+        h.imagem,
+        d.nome AS destino,
+        d.estado,
+        MIN(q.preco_diaria) AS preco_diaria
+    FROM hoteis h
+    INNER JOIN destinos d ON h.destino_id = d.id
+    LEFT JOIN quartos q ON q.hotel_id = h.id
+    GROUP BY
+        h.id, h.nome, h.descricao, h.imagem,
+        d.nome, d.estado
+    ORDER BY h.id ASC
+";
+
+$consulta = $pdo->query($sql);
+$hoteis = $consulta->fetchAll();
+
+function escapar($valor) {
+    return htmlspecialchars(
+        (string) ($valor ?? ''),
+        ENT_QUOTES,
+        'UTF-8'
+    );
+}
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -33,9 +67,37 @@
                 <li class="nav-item">
                     <a class="nav-link" href="pacotes.php">Pacotes</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="login.php">Entrar</a>
-                </li>
+                
+<?php if (isset($_SESSION['usuario_id'])): ?>
+
+    <li class="nav-item">
+        <span class="nav-link">
+            Olá, <?= escapar($_SESSION['usuario_nome']) ?>!
+        </span>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="logout.php">
+            Sair
+        </a>
+    </li>
+
+<?php else: ?>
+
+    <li class="nav-item">
+        <a class="nav-link" href="login.php">
+            Entrar
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="cadastro.php">
+            Cadastre-se
+        </a>
+    </li>
+
+<?php endif; ?>
+
             </ul>
         </div>
     </div>
@@ -58,58 +120,84 @@
         </div>
     </div>
 
-    <!-- Lista de hotéis -->
-    <div class="row g-4" id="listaHoteis">
+   
+<!-- Lista de hotéis -->
+<div class="row g-4" id="listaHoteis">
+
+    <?php foreach ($hoteis as $hotel): ?>
 
         <div class="col-md-4 hotel-card">
             <div class="card h-100 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"
-                     class="card-img-top" alt="Hotel">
-                <div class="card-body">
-                    <h5 class="card-title">Hotel Paraíso</h5>
-                    <p class="text-muted">Rio de Janeiro - RJ</p>
-                    <p>Acomodações confortáveis perto da praia.</p>
-                    <h5 class="text-primary">R$ 350 / noite</h5>
-                    <a href="reserva.php" class="btn btn-primary w-100">
+
+                <?php
+                    $imagemPadrao = 'assets/img/hoteis/hotel-padrao.jpg';
+                    $imagem = trim((string) ($hotel['imagem'] ?? ''));
+
+                    if ($imagem === '') {
+                        $imagem = $imagemPadrao;
+                    } elseif (!preg_match('~^https?://~i', $imagem)) {
+                        // Nomes de arquivo no banco apontam para a pasta de fotos dos hotéis.
+                        $caminho = str_replace('\\', '/', $imagem);
+                        $caminho = ltrim($caminho, '/');
+                        if (strpos($caminho, '/') === false) {
+                            $caminho = 'assets/img/hoteis/' . $caminho;
+                        }
+                        $imagem = is_file(__DIR__ . '/' . $caminho)
+                            ? $caminho
+                            : $imagemPadrao;
+                    }
+                ?>
+
+                <img
+                    src="<?= escapar($imagem) ?>"
+                    onerror="this.onerror=null; this.src='assets/img/hoteis/hotel-padrao.jpg';"
+                    class="card-img-top"
+                    alt="<?= escapar($hotel['nome']) ?>"
+                >
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title">
+                        <?= escapar($hotel['nome']) ?>
+                    </h5>
+
+                    <p class="text-muted">
+                        <?= escapar($hotel['destino']) ?>
+                        -
+                        <?= escapar($hotel['estado']) ?>
+                    </p>
+
+                    <p>
+                        <?= escapar($hotel['descricao']) ?>
+                    </p>
+
+                    <h5 class="text-primary">
+                        <?php if ($hotel['preco_diaria'] !== null): ?>
+                            R$
+                            <?= number_format(
+                                (float) $hotel['preco_diaria'],
+                                2, ',', '.'
+                            ) ?>
+                            / noite
+                        <?php else: ?>
+                            Preço indisponível
+                        <?php endif; ?>
+                    </h5>
+
+                    <a
+                        href="reserva.php?tipo=hotel&id=<?= (int) $hotel['id'] ?>"
+                        class="btn btn-primary w-100 mt-auto"
+                    >
                         Reservar
                     </a>
+
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4 hotel-card">
-            <div class="card h-100 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800"
-                     class="card-img-top" alt="Hotel">
-                <div class="card-body">
-                    <h5 class="card-title">Hotel Montanhas</h5>
-                    <p class="text-muted">Gramado - RS</p>
-                    <p>Uma experiência aconchegante na serra.</p>
-                    <h5 class="text-primary">R$ 420 / noite</h5>
-                    <a href="reserva.php" class="btn btn-primary w-100">
-                        Reservar
-                    </a>
-                </div>
-            </div>
-        </div>
+    <?php endforeach; ?>
 
-        <div class="col-md-4 hotel-card">
-            <div class="card h-100 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800"
-                     class="card-img-top" alt="Hotel">
-                <div class="card-body">
-                    <h5 class="card-title">Resort Sol Nascente</h5>
-                    <p class="text-muted">Porto Seguro - BA</p>
-                    <p>Descanso e lazer para toda a família.</p>
-                    <h5 class="text-primary">R$ 500 / noite</h5>
-                    <a href="reserva.php" class="btn btn-primary w-100">
-                        Reservar
-                    </a>
-                </div>
-            </div>
-        </div>
-
-    </div>
+</div>
 
     <p id="semResultados" class="text-center text-muted mt-4 d-none">
         Nenhum hotel encontrado.

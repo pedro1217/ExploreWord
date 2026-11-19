@@ -1,95 +1,1156 @@
+/* =========================================
+   EXPLOREWORLD - DESIGN MODERNO
+========================================= */
+
+:root {
+    --primary: #123b69;
+    --primary-dark: #092744;
+    --secondary: #08a6b5;
+    --secondary-dark: #078b99;
+    --background: #f5f8fc;
+    --surface: #ffffff;
+    --text: #1b2b40;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 8px 30px rgba(15, 42, 75, 0.07);
+    --shadow-hover: 0 18px 45px rgba(15, 42, 75, 0.14);
+    --radius: 16px;
+}
+
+/* BASE */
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f8f9fa;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+    letter-spacing: -0.025em;
+}
+
+h1, h2 {
+    font-weight: 750;
+}
+
+a {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.text-primary {
+    color: var(--primary) !important;
+}
+
+/* NAVBAR */
+
+.navbar.bg-primary {
+    background: var(--primary-dark) !important;
 }
 
 .navbar {
-    padding: 15px 0;
+    padding: 18px 0;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
 }
 
 .navbar-brand {
     font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
 }
 
-.hero {
-    background: linear-gradient(135deg, #0878d1, #003b73);
-    color: white;
-    padding: 110px 20px;
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 500;
+    padding: 9px 15px;
+    border-radius: 9px;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.hero h1 {
-    margin-bottom: 20px;
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
 }
 
-.hero p {
-    max-width: 650px;
-    margin: 0 auto;
+section.container {
+    padding-top: 65px !important;
+    padding-bottom: 65px !important;
 }
+
+section h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+section h2 {
+    font-weight: 750;
+}
+
+/* CARDS */
 
 .card {
-    border: none;
-    border-radius: 12px;
-    transition: transform 0.3s ease;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow) !important;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover) !important;
 }
 
-.card h3 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
+.card-img-top {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.025);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.card .text-primary {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+/* BOTÕES */
+
+.btn {
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-weight: 650;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-success {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-success:hover {
+    background: var(--secondary-dark);
+    border-color: var(--secondary-dark);
+}
+
+/* FORMULÁRIOS */
+
+.form-control,
+.form-select {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 16px;
+    background-color: #ffffff;
+    color: var(--text);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 4px rgba(8, 166, 181, 0.13);
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.form-label {
+    font-weight: 650;
+    margin-bottom: 7px;
+}
+
+#buscarHotel,
+#buscarPacote {
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+}
+
+/* LOGIN E CADASTRO */
+
+.card form .btn {
+    margin-top: 8px;
+}
+
+.alert {
+    border-radius: 11px;
+    padding: 14px 18px;
+}
+
+/* FOOTER */
+
+footer.bg-dark {
+    background: var(--primary-dark) !important;
 }
 
 footer {
-    margin-top: 0;
+    padding: 30px 15px !important;
+    margin-top: auto;
+}
+
+footer p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.92rem;
+}
+
+/* ACESSIBILIDADE */
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 0;
+    }
+
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    section.container {
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+    }
+
+    .card-img-top {
+        height: 210px;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .btn {
+        padding: 12px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Servicos e apresentacao */
+section.container.services-section {
+    padding-top: 85px !important;
+    padding-bottom: 95px !important;
+}
+
+.section-label {
+    display: inline-block;
+    color: #099b99;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: #142b44;
+}
+
+.section-description {
+    color: #66788b;
+    font-size: 1.05rem;
+}
+
+.service-card {
+    border: 1px solid #e5edf3;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgba(18, 44, 70, 0.06);
+}
+
+.service-card .card-body {
+    padding: 34px;
+}
+
+.service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    background: #e8f8f7;
+    border-radius: 16px;
+    font-size: 2rem;
+    margin-bottom: 26px;
+}
+
+.service-card h3 {
+    font-size: 1.3rem;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #657589;
+    min-height: 78px;
+}
+
+.service-link {
+    color: #078f91;
+    font-weight: 750;
+}
+
+.service-link:hover {
+    color: #075f66;
+}
+
+.service-link span {
+    margin-left: 5px;
+}
+
+/* Sobre */
+.about-section {
+    background: #eaf2f8;
+    padding: 85px 0;
+}
+
+.about-section h2 {
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 800;
+    color: #142b44;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    color: #5e7184;
+    max-width: 600px;
+    line-height: 1.8;
+}
+
+.about-highlight {
+    background: #0b2946;
+    color: white;
+    border-radius: 22px;
+    padding: 40px;
+}
+
+.about-highlight > span {
+    font-size: 3rem;
+}
+
+.about-highlight h3 {
+    color: #ffffff;
+    margin: 22px 0 12px;
+    font-weight: 750;
+}
+
+.about-highlight p {
+    color: #d1e1ec;
+}
+
+/* EXPLOREWORLD - NOVA IDENTIDADE */
+
+.navbar-explore {
+    background: #ffffff !important;
+    padding: 12px 0;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, .08);
+}
+
+.navbar-explore .nav-link {
+    color: #082d57 !important;
+    font-weight: 600;
+}
+
+.navbar-explore .nav-link:hover,
+.navbar-explore .nav-link.active {
+    color: #006fd6 !important;
+}
+
+.logo-explore {
+    display: block;
+    font-size: 1.65rem;
+    color: #0066c5;
+    line-height: 1.1;
+}
+
+.logo-explore span {
+    color: #079d63;
+}
+
+.logo-subtitle {
+    display: block;
+    font-size: .55rem;
+    color: #64748b;
+    letter-spacing: .6px;
+}
+
+.btn-login,
+.btn-travel-search {
+    background: #ffc928;
+    color: #082d57;
+    border: none;
+    border-radius: 12px;
+    font-weight: 750;
+    padding: 12px 24px;
+}
+
+.btn-login:hover,
+.btn-travel-search:hover {
+    background: #f0b900;
+    color: #082d57;
+}
+
+.hero-rio {
+    position: relative;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 34, 79, .65),
+            rgba(0, 34, 79, .08)
+        ),
+        url("https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=1800")
+        center/cover no-repeat;
+    padding: 70px 0 50px;
+    min-height: 440px;
+    color: white;
+}
+
+.hero-rio h1 {
+    color: white;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.08;
+}
+
+.hero-rio h1 span {
+    color: #ffc928;
+}
+
+.hero-rio p {
+    font-size: 1.1rem;
+    max-width: 540px;
+    margin-top: 20px;
+}
+
+.search-travel {
+    margin-top: 35px;
+    max-width: 950px;
+}
+
+.search-tabs {
+    display: flex;
+    gap: 3px;
+}
+
+.search-tab {
+    border: none;
+    padding: 13px 28px;
+    background: #ffffffed;
+    color: #082d57;
+    font-weight: 700;
+    border-radius: 12px 12px 0 0;
+    cursor: pointer;
+}
+
+.search-tab.active {
+    background: #006fd6;
+    color: white;
+}
+
+.search-travel-fields {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+    background: white;
+    border-radius: 0 15px 15px 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.16);
+}
+
+.search-destination {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-destination label {
+    display: block;
+    color: #082d57;
+    font-size: .8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.search-destination input {
+    width: 100%;
+    border: 1px solid #dbe4ee;
+    border-radius: 9px;
+    padding: 12px;
+    outline: none;
+}
+
+.search-destination input:focus {
+    border-color: #006fd6;
 }
 
 @media (max-width: 768px) {
-    .hero {
-        padding: 70px 15px;
+    .hero-rio {
+        padding: 55px 15px 40px;
     }
 
-    .hero h1 {
-        font-size: 2rem;
+    .search-travel-fields {
+        flex-direction: column;
+    }
+
+    .search-tab {
+        flex: 1;
+        padding: 12px 8px;
+    }
+
+    .btn-travel-search {
+        width: 100%;
     }
 }
 
-
-.hotel-card .card-img-top {
-    height: 220px;
-    object-fit: cover;
+/* Ajustes de layout e estados dos componentes */
+body > nav,
+body > section,
+body > main,
+body > footer {
+    flex-shrink: 0;
 }
 
-.hotel-card .card-body {
+.navbar-explore .navbar-brand {
+    max-width: calc(100% - 72px);
+    white-space: normal;
+}
+
+.navbar-explore .nav-link:hover,
+.navbar-explore .nav-link.active {
+    background-color: #eef6ff;
+}
+
+.hotel-card .card-body,
+.pacote-card .card-body,
+.service-card .card-body {
     display: flex;
     flex-direction: column;
 }
 
-.hotel-card .btn {
+.hotel-card .btn,
+.pacote-card .btn,
+.service-link {
     margin-top: auto;
 }
 
-.hotel-card .card {
+.card:has(form):hover {
+    transform: none;
+}
+
+.btn-primary {
+    --bs-btn-active-bg: var(--primary-dark);
+    --bs-btn-active-border-color: var(--primary-dark);
+    --bs-btn-disabled-bg: var(--primary);
+    --bs-btn-disabled-border-color: var(--primary);
+}
+
+.search-destination input:focus-visible,
+.search-tab:focus-visible,
+.btn-travel-search:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+/* Ajustes para tablets e celulares */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        padding-top: 12px;
+    }
+
+    .navbar-nav {
+        gap: 4px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    section.container.services-section {
+        padding-top: 55px !important;
+        padding-bottom: 65px !important;
+    }
+
+    .service-card .card-body {
+        padding: 24px;
+    }
+
+    .service-card p {
+        min-height: auto;
+    }
+
+    .about-section {
+        padding: 60px 0;
+    }
+
+    .about-highlight {
+        padding: 28px;
+    }
+
+    .logo-explore {
+        font-size: 1.35rem;
+    }
+
+    .logo-subtitle {
+        font-size: 0.5rem;
+    }
+
+    .search-tabs {
+        width: 100%;
+    }
+
+    .search-tab {
+        min-width: 0;
+    }
+}
+
+
+/* ===================================
+   DESTINOS POPULARES
+=================================== */
+
+.destinos-section {
+    padding: 65px 0;
+    background: #ffffff;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    color: #0066c5;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 span {
+    color: #079d63;
+}
+
+.section-heading p {
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+.ver-todos {
+    color: #0066c5;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ver-todos:hover {
+    color: #079d63;
+}
+
+.destino-card {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 40, 80, 0.07);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
+.destino-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 40, 80, 0.14);
+}
 
-.pacote-card .card-img-top {
-    height: 220px;
+.destino-card img {
+    width: 100%;
+    height: 190px;
     object-fit: cover;
+    display: block;
 }
 
-.pacote-card .card-body {
+.destino-info {
+    padding: 16px 18px;
+}
+
+.destino-info h3 {
+    color: #092744;
+    font-size: 1.15rem;
+    font-weight: 750;
+    margin-bottom: 6px;
+}
+
+.destino-info p {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .destinos-section {
+        padding: 45px 0;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.7rem;
+    }
+
+    .destino-card img {
+        height: 210px;
+    }
+}
+
+
+/* ==================================
+   HOTÉIS EM DESTAQUE
+================================== */
+
+.hoteis-destaque {
+    padding: 65px 0 80px;
+    background: #f7faff;
+}
+
+.hoteis-destaque .section-heading h2 {
+    color: #0066c5;
+}
+
+.hoteis-destaque .section-heading h2 span {
+    color: #079d63;
+}
+
+.hotel-destaque-card {
+    background: #ffffff;
+    border: 1px solid #e4eaf1;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0, 40, 80, .07);
+    transition: transform .25s ease,
+                box-shadow .25s ease;
+}
+
+.hotel-destaque-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 40, 80, .13);
+}
+
+.hotel-destaque-card > img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.hotel-destaque-card .card-body {
+    padding: 20px;
     display: flex;
     flex-direction: column;
 }
 
-.pacote-card .btn {
+.hotel-destaque-card h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #092744;
+    margin-bottom: 8px;
+}
+
+.hotel-local {
+    color: #64748b;
+    font-size: .9rem;
+    margin-bottom: 22px;
+}
+
+.hotel-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px;
     margin-top: auto;
 }
 
-.pacote-card .card {
+.hotel-card-bottom small {
+    display: block;
+    font-size: .75rem;
+    color: #64748b;
+}
+
+.hotel-card-bottom strong {
+    display: block;
+    font-size: 1.25rem;
+    color: #0066c5;
+}
+
+.hotel-card-bottom strong span {
+    font-size: .75rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.btn-hotel-detalhes {
+    display: inline-block;
+    background: #079d63;
+    color: #ffffff;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font-size: .85rem;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.btn-hotel-detalhes:hover {
+    background: #06784d;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .hoteis-destaque {
+        padding: 45px 0 60px;
+    }
+
+    .hotel-destaque-card > img {
+        height: 220px;
+    }
+}
+
+
+/* ==================================
+   PACOTES TURÍSTICOS EM DESTAQUE
+================================== */
+
+.pacotes-destaque {
+    padding: 65px 0 80px;
+    background: #ffffff;
+}
+
+.pacotes-destaque .section-heading h2 {
+    color: #0066c5;
+}
+
+.pacotes-destaque .section-heading h2 span {
+    color: #079d63;
+}
+
+.pacote-destaque-card {
+    background: #ffffff;
+    border: 1px solid #e4eaf1;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0, 40, 80, .07);
+    transition: transform .25s ease,
+                box-shadow .25s ease;
+}
+
+.pacote-destaque-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 40, 80, .13);
+}
+
+.pacote-destaque-card > img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.pacote-destaque-card .card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.pacote-destaque-card h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #092744;
+    margin-bottom: 8px;
+}
+
+.pacote-local,
+.pacote-duracao {
+    color: #64748b;
+    font-size: .9rem;
+    margin-bottom: 10px;
+}
+
+.pacote-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.pacote-card-bottom small {
+    display: block;
+    color: #64748b;
+    font-size: .75rem;
+}
+
+.pacote-card-bottom strong {
+    display: block;
+    color: #0066c5;
+    font-size: 1.25rem;
+}
+
+.btn-pacote-detalhes {
+    display: inline-block;
+    background: #ffc928;
+    color: #082d57;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font-size: .85rem;
+    font-weight: 750;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.btn-pacote-detalhes:hover {
+    background: #eeb700;
+    color: #082d57;
+}
+
+@media (max-width: 768px) {
+    .pacotes-destaque {
+        padding: 45px 0 60px;
+    }
+
+    .pacote-destaque-card > img {
+        height: 220px;
+    }
+
+    .pacote-card-bottom {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* AJUSTES DOS CARDS DE PACOTES */
+
+.pacotes-destaque .pacote-destaque-card h3 {
+    font-size: 1.2rem !important;
+    font-weight: 800 !important;
+    color: #092744 !important;
+}
+
+.pacotes-destaque .pacote-card-bottom strong {
+    display: block;
+    color: #0066c5 !important;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.pacotes-destaque .btn-pacote-detalhes {
+    display: inline-block;
+    background: #ffc928 !important;
+    color: #082d57 !important;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pacotes-destaque .btn-pacote-detalhes:hover {
+    background: #eeb700 !important;
+}
+
+.pacotes-destaque .pacote-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+}
+
+
+/* ==================================
+   PLANEJAMENTO POR ORÇAMENTO
+================================== */
+
+.orcamento-section {
+    background: #ffffff;
+    padding: 60px 0 80px;
+}
+
+.orcamento-banner {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(0, 74, 133, 0.94),
+            rgba(0, 146, 134, 0.82)
+        ),
+        url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600")
+        center/cover no-repeat;
+
+    border-radius: 22px;
+    padding: 50px;
+    color: #ffffff;
     overflow: hidden;
 }
+
+.orcamento-conteudo {
+    max-width: 1000px;
+}
+
+.orcamento-etiqueta {
+    display: inline-block;
+    color: #c4fff4;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.orcamento-banner h2 {
+    color: #ffffff;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.orcamento-banner h2 span {
+    color: #ffce2f;
+}
+
+.orcamento-banner p {
+    color: #e5f6f7;
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+}
+
+.orcamento-form {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+}
+
+.orcamento-campo {
+    flex: 1;
+    min-width: 0;
+}
+
+.orcamento-campo label {
+    display: block;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.orcamento-campo input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dbe4ee;
+    border-radius: 11px;
+    outline: none;
+    background: #ffffff;
+    color: #092744;
+}
+
+.orcamento-campo input:focus {
+    border-color: #ffc928;
+    box-shadow: 0 0 0 3px rgba(255, 201, 40, 0.2);
+}
+
+.btn-orcamento {
+    background: #ffc928;
+    color: #092744;
+    border: none;
+    border-radius: 11px;
+    padding: 16px 24px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-orcamento:hover {
+    background: #eeb700;
+}
+
+@media (max-width: 768px) {
+    .orcamento-section {
+        padding: 40px 0 55px;
+    }
+
+    .orcamento-banner {
+        padding: 30px 20px;
+    }
+
+    .orcamento-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-orcamento {
+        width: 100%;
+    }
+}
+

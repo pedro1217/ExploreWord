@@ -18,4 +18,8 @@ Thumbs.db
 
 # Configurações de editores
 .vscode/
-.idea/
+.idea/# Configuração local do banco de dados
+/config/conexao.php
+
+# Arquivos de teste
+/public/teste-conexao.php
