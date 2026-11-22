@@ -62,7 +62,7 @@ try {
 
     if (!$reserva || $reserva['status'] !== 'cancelada') {
         throw new DomainException(
-            'Somente reservas canceladas podem ser excluÃ­das.'
+            'Somente reservas canceladas podem ser exclui­das.'
         );
     }
 
@@ -92,14 +92,14 @@ try {
 
     if ($consulta->rowCount() !== 1) {
         throw new RuntimeException(
-            'NÃ£o foi possÃ­vel concluir a exclusÃ£o.'
+            'Não foi possi­vel concluir a exclusão.'
         );
     }
 
     $pdo->commit();
 
     $_SESSION['mensagem_reserva'] =
-        'Reserva excluÃ­da com sucesso!';
+        'Reserva exclui­da com sucesso!';
 
 } catch (DomainException $erro) {
 
@@ -118,7 +118,7 @@ try {
     error_log($erro->getMessage());
 
     $_SESSION['mensagem_reserva'] =
-        'NÃ£o foi possÃ­vel excluir a reserva.';
+        'Não foi possi­vel excluir a reserva.';
 }
 
 header('Location: minhas_reservas.php');

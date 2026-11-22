@@ -88,28 +88,18 @@ if (
 
     <title>Viagens pelo orçamento | ExploreWorld</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=7">
+   
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/style.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
 </head>
 
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light navbar-explore">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="index.php">
-            <span class="logo-explore">
-                🌍 Explore<span>World</span>
-            </span>
-            <small class="logo-subtitle">
-                VIAGENS QUE CONECTAM VOCÊ AO MUNDO
-            </small>
-        </a>
-
-        <a href="index.php" class="btn btn-outline-primary">
-            Voltar ao início
-        </a>
-    </div>
-</nav>
+<?php require __DIR__ . '/includes/navbar.php'; ?>
 
 <main class="container py-5">
 
@@ -217,11 +207,7 @@ if (
 
 </main>
 
-<footer class="bg-dark text-white text-center py-4">
-    <p class="mb-0">
-        &copy; 2026 ExploreWorld - Projeto de Desenvolvimento de Sistemas
-    </p>
-</footer>
+<?php require __DIR__ . '/includes/footer.php'; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 

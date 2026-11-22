@@ -1,49 +1,111 @@
 
 <?php
+session_start();
+
 require_once __DIR__ . '/../config/conexao.php';
 
 $mensagem = '';
 $tipoMensagem = '';
 
+$nome = '';
+$email = '';
+
+// Token de segurança do formulário
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+function escapar($valor)
+{
+    return htmlspecialchars(
+        (string) ($valor ?? ''),
+        ENT_QUOTES,
+        'UTF-8'
+    );
+}
+
+// Processamento do cadastro
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     $nome = trim($_POST['nome'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $senha = $_POST['senha'] ?? '';
     $confirmar = $_POST['confirmar_senha'] ?? '';
+    $token = $_POST['csrf_token'] ?? '';
 
-    if ($nome === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (
+        !is_string($token) ||
+        !hash_equals($_SESSION['csrf_token'], $token)
+    ) {
+        $mensagem = 'Solicitação inválida. Atualize a página.';
+        $tipoMensagem = 'danger';
+
+    } elseif (
+        $nome === '' ||
+        mb_strlen($nome, 'UTF-8') > 150 ||
+        !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+        strlen($email) > 254
+    ) {
         $mensagem = 'Informe um nome e e-mail válidos.';
         $tipoMensagem = 'danger';
+
     } elseif (strlen($senha) < 8) {
         $mensagem = 'A senha deve ter pelo menos 8 caracteres.';
         $tipoMensagem = 'danger';
+
     } elseif ($senha !== $confirmar) {
         $mensagem = 'As senhas não coincidem.';
         $tipoMensagem = 'danger';
+
     } else {
+
         try {
+            // Verifica se o e-mail já existe
             $consulta = $pdo->prepare(
-                'SELECT id FROM usuarios WHERE email = ?'
+                'SELECT id FROM usuarios WHERE email = ? LIMIT 1'
             );
+
             $consulta->execute([$email]);
 
             if ($consulta->fetch()) {
                 $mensagem = 'Este e-mail já está cadastrado.';
                 $tipoMensagem = 'danger';
-            } else {
-                $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
-                $sql = 'INSERT INTO usuarios (nome, email, senha)
-                        VALUES (?, ?, ?)';
+            } else {
+                // Criptografa a senha
+                $senhaHash = password_hash(
+                    $senha,
+                    PASSWORD_DEFAULT
+                );
+
+                // Cadastra o usuário
+                $sql = '
+                    INSERT INTO usuarios (nome, email, senha)
+                    VALUES (?, ?, ?)
+                ';
 
                 $cadastro = $pdo->prepare($sql);
-                $cadastro->execute([$nome, $email, $senhaHash]);
+
+                $cadastro->execute([
+                    $nome,
+                    $email,
+                    $senhaHash
+                ]);
 
                 $mensagem = 'Cadastro realizado com sucesso!';
                 $tipoMensagem = 'success';
+
+                // Limpa os campos após o cadastro
+                $nome = '';
+                $email = '';
+
+                // Renova o token
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
             }
+
         } catch (PDOException $e) {
             error_log($e->getMessage());
+
             $mensagem = 'Não foi possível realizar o cadastro.';
             $tipoMensagem = 'danger';
         }
@@ -53,88 +115,206 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>Cadastro | ExploreWorld</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
 
-<nav class="navbar navbar-dark bg-primary">
+
+<?php require __DIR__ . '/includes/navbar.php'; ?>
+
+
+<!-- CONTEÚDO -->
+<main class="cadastro-pagina">
+
     <div class="container">
-        <a class="navbar-brand fw-bold" href="index.php">🌍 ExploreWorld</a>
-        <a href="index.php" class="btn btn-outline-light">Voltar ao início</a>
-    </div>
-</nav>
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
 
-<main class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
-            <div class="card shadow-sm p-4">
-                <h2 class="text-center mb-4">Criar conta</h2>
+                <div class="cadastro-card">
 
-                <form id="formCadastro" method="POST">
-                    <div class="mb-3">
-                        <label for="nomeCadastro" class="form-label">Nome completo</label>
-                        <input type="text"
-                        id="nomeCadastro"
-                        name="nome"
-                        class="form-control"
-                        required>
+                    <!-- CABEÇALHO -->
+                    <div class="cadastro-cabecalho">
+
+                        <span class="cadastro-etiqueta">
+                            COMECE SUA JORNADA
+                        </span>
+
+                        <h1>
+                            Crie sua <span>conta</span>
+                        </h1>
+
+                        <p>
+                            Cadastre-se no ExploreWorld e comece
+                            a planejar sua próxima viagem.
+                        </p>
+
                     </div>
 
-                    <div class="mb-3">
-                        <label for="emailCadastro" class="form-label">E-mail</label>
-                        <input type="email"
-                         id="emailCadastro"
-                         name="email"
-                         class="form-control"
-                         required>
-                    </div>
+                    <!-- MENSAGENS -->
+                    <?php if ($mensagem !== ''): ?>
 
-                    <div class="mb-3">
-                        <label for="senhaCadastro" class="form-label">Senha</label>
-                        <input type="password" 
-                        id="senhaCadastro"
-                        name="senha"
-                        class="form-control"
-                        minlength="8" 
-                        required>
-                    </div>
+                        <div
+                            class="alert alert-<?= escapar($tipoMensagem) ?>"
+                            role="alert"
+                        >
+                            <?= escapar($mensagem) ?>
 
-                    <div class="mb-3">
-                        <label for="confirmarSenha" class="form-label">Confirmar senha</label>
-                        <input type="password" 
-                        id="confirmarSenha"
-                        name="confirmar senha"
-                        class="form-control"
-                        minlength="8" 
-                        required>
-                    </div>
+                            <?php if ($tipoMensagem === 'success'): ?>
+                                <div class="mt-2">
+                                    <a href="login.php" class="alert-link">
+                                        Fazer login
+                                    </a>
+                                </div>
+                            <?php endif; ?>
+                        </div>
 
-                    <button type="submit" class="btn btn-primary w-100">
-                        Cadastrar
-                    </button>
-                </form>
-
-                <p class="text-center mt-3 mb-0">
-                    Já tem uma conta?
-                    <a href="login.php">Entrar</a>
-                </p>
-                
-                <?php if ($mensagem !== ''): ?>
-                    <div class="alert alert-<?= $tipoMensagem ?> mt-3">
-                        <?= htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8') ?>
-                    </div> 
                     <?php endif; ?>
+
+                    <!-- FORMULÁRIO -->
+                    <form id="formCadastro" method="POST">
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="<?= escapar($_SESSION['csrf_token']) ?>"
+                        >
+
+                        <!-- NOME -->
+                        <div class="mb-3">
+
+                            <label
+                                for="nomeCadastro"
+                                class="form-label"
+                            >
+                                Nome completo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nomeCadastro"
+                                name="nome"
+                                class="form-control"
+                                placeholder="Digite seu nome completo"
+                                autocomplete="name"
+                                maxlength="150"
+                                value="<?= escapar($nome) ?>"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- E-MAIL -->
+                        <div class="mb-3">
+
+                            <label
+                                for="emailCadastro"
+                                class="form-label"
+                            >
+                                E-mail
+                            </label>
+
+                            <input
+                                type="email"
+                                id="emailCadastro"
+                                name="email"
+                                class="form-control"
+                                placeholder="seuemail@exemplo.com"
+                                autocomplete="email"
+                                maxlength="254"
+                                value="<?= escapar($email) ?>"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- SENHA -->
+                        <div class="mb-3">
+
+                            <label
+                                for="senhaCadastro"
+                                class="form-label"
+                            >
+                                Senha
+                            </label>
+
+                            <input
+                                type="password"
+                                id="senhaCadastro"
+                                name="senha"
+                                class="form-control"
+                                placeholder="Mínimo de 8 caracteres"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- CONFIRMAR SENHA -->
+                        <div class="mb-4">
+
+                            <label
+                                for="confirmarSenha"
+                                class="form-label"
+                            >
+                                Confirmar senha
+                            </label>
+
+                            <input
+                                type="password"
+                                id="confirmarSenha"
+                                name="confirmar_senha"
+                                class="form-control"
+                                placeholder="Digite sua senha novamente"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- BOTÃO -->
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100 btn-cadastrar"
+                        >
+                            Criar minha conta
+                        </button>
+
+                    </form>
+
+                    <p class="cadastro-login">
+                        Já tem uma conta?
+                        <a href="login.php">Entrar</a>
+                    </p>
+
+                </div>
 
             </div>
         </div>
     </div>
+
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/script.js"></script>
+
 </body>
 </html>

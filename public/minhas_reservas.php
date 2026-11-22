@@ -83,19 +83,13 @@ function formatarData($data)
 </head>
 <body>
 
-<nav class="navbar navbar-dark bg-primary">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="index.php">
-            🌍 ExploreWorld
-        </a>
 
-        <a href="index.php" class="btn btn-outline-light">
-            Voltar ao início
-        </a>
-    </div>
-</nav>
 
-<main class="container py-5">
+<?php require __DIR__ . '/includes/navbar.php'; ?>
+
+
+<main class="minhas-reservas-pagina">
+    <div class="container py-5">
 
 <?php if (isset($_SESSION['mensagem_reserva'])): ?>
     <div class="alert alert-info">
@@ -106,13 +100,18 @@ function formatarData($data)
 <?php endif; ?>
 
 
-    <div class="text-center mb-5">
-        <h1 class="fw-bold">Minhas Reservas</h1>
+   
+<div class="minhas-reservas-cabecalho">
+    <span class="reservas-etiqueta">SUAS VIAGENS</span>
 
-        <p class="text-muted">
-            Acompanhe suas viagens e reservas realizadas.
-        </p>
-    </div>
+    <h1>Minhas <span>Reservas</span></h1>
+
+    <p>
+        Acompanhe suas viagens, confira os detalhes
+        e gerencie suas reservas em um só lugar.
+    </p>
+</div>
+
 
     <?php if (empty($reservas)): ?>
 
@@ -134,7 +133,7 @@ function formatarData($data)
 
                 <div class="col-md-6">
 
-                    <div class="card shadow-sm h-100 border-0">
+                    <div class="card reserva-lista-card h-100">
 
                         <div class="card-body p-4">
 
@@ -154,9 +153,20 @@ function formatarData($data)
                                     </span>
                                 </div>
 
-                                <span class="badge bg-warning text-dark">
-                                    <?= escapar(ucfirst($reserva['status'])) ?>
-                                </span>
+                               
+<?php
+    $classeStatus = match ($reserva['status']) {
+        'pendente' => 'status-pendente',
+        'cancelada' => 'status-cancelada',
+        'confirmada' => 'status-confirmada',
+        default => 'status-padrao'
+    };
+?>
+
+<span class="reserva-status <?= $classeStatus ?>">
+    <?= escapar(ucfirst($reserva['status'])) ?>
+</span>
+
 
                             </div>
 

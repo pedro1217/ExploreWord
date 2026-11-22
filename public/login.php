@@ -51,53 +51,103 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
-<nav class="navbar navbar-dark bg-primary">
+
+<?php require __DIR__ . '/includes/navbar.php'; ?>
+
+
+<main class="login-pagina">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="index.php">🌍 ExploreWorld</a>
-        <a href="index.php" class="btn btn-outline-light">Voltar ao início</a>
-    </div>
-</nav>
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
 
-<main class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
-            <div class="card shadow-sm p-4">
-                <h2 class="text-center mb-4">Entrar na conta</h2>
+                <div class="login-card">
 
-                <form id="formLogin" method="POST">
-                    <div class="mb-3">
-                        <label for="emailLogin" class="form-label">E-mail</label>
-                        <input type="email" id="emailLogin" name="email"
-                               class="form-control" required>
+                    <div class="login-cabecalho">
+                        <span class="login-etiqueta">
+                            BEM-VINDO DE VOLTA
+                        </span>
+
+                        <h1>Entre na sua <span>conta</span></h1>
+
+                        <p>
+                            Acesse sua conta e continue
+                            planejando sua próxima viagem.
+                        </p>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="senhaLogin" class="form-label">Senha</label>
-                        <input type="password" id="senhaLogin" name="senha"
-                               class="form-control" required>
-                    </div>
-                    <?php if ($mensagem !== ''): ?>
-                        <div class="alert alert-danger">
-                            <?= htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8') ?>
+                    <form id="formLogin" method="POST">
+
+                        <div class="mb-3">
+                            <label for="emailLogin" class="form-label">
+                                E-mail
+                            </label>
+
+                            <input
+                                type="email"
+                                id="emailLogin"
+                                name="email"
+                                class="form-control"
+                                placeholder="seuemail@exemplo.com"
+                                autocomplete="email"
+                                value="<?= htmlspecialchars(
+                                    $_POST['email'] ?? '',
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ) ?>"
+                                required
+                            >
                         </div>
+
+                        <div class="mb-4">
+                            <label for="senhaLogin" class="form-label">
+                                Senha
+                            </label>
+
+                            <input
+                                type="password"
+                                id="senhaLogin"
+                                name="senha"
+                                class="form-control"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                        <?php if ($mensagem !== ''): ?>
+                            <div class="alert alert-danger">
+                                <?= htmlspecialchars(
+                                    $mensagem,
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ) ?>
+                            </div>
                         <?php endif; ?>
 
-                    <button type="submit" class="btn btn-primary w-100">
-                        Entrar
-                    </button>
-                </form>
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100 btn-entrar"
+                        >
+                            Entrar na conta
+                        </button>
 
-                <p class="text-center mt-3 mb-0">
-                    Não tem uma conta?
-                    <a href="cadastro.php">Cadastre-se</a>
-                </p>
+                    </form>
 
-                <div id="mensagemLogin" class="mt-3"></div>
+                    <div id="mensagemLogin" class="mt-3"></div>
+
+                    <p class="login-cadastro">
+                        Ainda não tem uma conta?
+                        <a href="cadastro.php">Cadastre-se</a>
+                    </p>
+
+                </div>
+
             </div>
         </div>
     </div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/script.js"></script>
 </body>
 </html>

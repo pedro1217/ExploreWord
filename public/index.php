@@ -4,15 +4,18 @@ session_start();
 
 require_once __DIR__ . '/../config/conexao.php';
 
+
 $sql = "SELECT id, nome, estado, descricao, imagem
         FROM destinos
-        ORDER BY id ASC
-        LIMIT 6";
+        WHERE id IN (1, 2, 3)
+        ORDER BY id ASC";
+
 
 $consulta = $pdo->query($sql);
 $destinos = $consulta->fetchAll();
 
 /* HOTÉIS EM DESTAQUE */
+
 
 $sqlHoteis = "
     SELECT
@@ -28,6 +31,7 @@ $sqlHoteis = "
         ON h.destino_id = d.id
     LEFT JOIN quartos q
         ON q.hotel_id = h.id
+    WHERE h.id IN (1, 2, 3)
     GROUP BY
         h.id,
         h.nome,
@@ -36,14 +40,15 @@ $sqlHoteis = "
         d.nome,
         d.estado
     ORDER BY h.id ASC
-    LIMIT 4
 ";
+
 
 $consultaHoteis = $pdo->query($sqlHoteis);
 $hoteisDestaque = $consultaHoteis->fetchAll();
 
 
 /* PACOTES TURÍSTICOS EM DESTAQUE */
+
 
 $sqlPacotes = "
     SELECT
@@ -58,9 +63,11 @@ $sqlPacotes = "
     FROM pacotes p
     INNER JOIN destinos d
         ON p.destino_id = d.id
+    WHERE p.destino_id IN (1, 2, 3)
     ORDER BY p.id ASC
-    LIMIT 4
+    LIMIT 3
 ";
+
 
 $consultaPacotes = $pdo->query($sqlPacotes);
 $pacotesDestaque = $consultaPacotes->fetchAll();
@@ -84,76 +91,15 @@ function escapar($valor) {
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css?v=3">
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light navbar-explore">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="index.php">
-            <span class="logo-explore">🌍 Explore<span>World</span></span>
-            <small class="logo-subtitle">
-                VIAGENS QUE CONECTAM VOCÊ AO MUNDO
-            </small>
-        </a>
 
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#menu"
-                aria-controls="menu"
-                aria-expanded="false"
-                aria-label="Abrir menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.php">Início</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="hoteis.php">Hotéis</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="pacotes.php">Pacotes</a>
-                </li>
-
-<?php if (isset($_SESSION['usuario_id'])): ?>
-    <li class="nav-item">
-        <a class="nav-link" href="minhas_reservas.php">
-            Minhas Reservas
-        </a>
-    </li>
-<?php endif; ?>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#sobre">Sobre</a>
-                </li>
-
-                <?php if (isset($_SESSION['usuario_id'])): ?>
-                    <li class="nav-item">
-                        <span class="nav-link">
-                            Olá, <?= htmlspecialchars(
-                                $_SESSION['usuario_nome'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>!
-                        </span>
-                    </li>
-                    <li class="nav-item">
-                        <a class="btn btn-login" href="logout.php">Sair</a>
-                    </li>
-                <?php else: ?>
-                    <li class="nav-item">
-                        <a class="nav-link" href="cadastro.php">Cadastre-se</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="btn btn-login" href="login.php">Entrar</a>
-                    </li>
-                <?php endif; ?>
-            </ul>
-        </div>
-    </div>
-</nav>
+<?php require __DIR__ . '/includes/navbar.php'; ?>
 
 
 <!-- HERO -->
@@ -194,7 +140,7 @@ function escapar($valor) {
                     </div>
 
                     <button type="submit" class="btn-travel-search">
-                        🔍 Buscar viagens
+                        🔍  Buscar viagens
                     </button>
                 </div>
             </form>
@@ -228,13 +174,13 @@ function escapar($valor) {
                 <?php
                     $imagensDestinos = [
                         'Rio de Janeiro' =>
-                            'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=700',
+                            'https://media.timeout.com/images/105482246/image.jpg',
 
                         'Gramado' =>
-                            'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=700',
+                            'https://th.bing.com/th/id/R.290fec49f4ef5b10b0b6ec3b5bfeffca?rik=9pDEY3H2TwAhtw&pid=ImgRaw&r=0',
 
                         'Porto Seguro' =>
-                            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700'
+                            'https://imgmd.net/images/v1/guia/1704987/porto-seguro.jpg'
                     ];
 
 $imagem = $imagensDestinos[$destino['nome']]
@@ -305,14 +251,14 @@ $imagem = $imagensDestinos[$destino['nome']]
 
                 <?php
                 $fotosHoteis = [
-                    'Hotel Paraíso' =>
-                        'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
+                    'Copacabana Palace, A Belmond Hotel' =>
+                        'https://www.isouthamerica.com/wp-content/uploads/2020/09/belmond-copacabana-pool-1-1024x684.jpg',
 
-                    'Hotel Montanhas' =>
-                        'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800',
+                    'Casa da Montanha' =>
+                        'https://cafeviagem.com/wp-content/uploads/2018/09/hotel-casa-da-montanha-1.jpg',
 
-                    'Resort Sol Nascente' =>
-                        'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800'
+                    'Best Western Shalimar Praia Hotel' =>
+                        'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/f8/8f/92/o-bw-shalimar-praia-hotel.jpg?w=1200&h=-1&s=1'
                 ];
 
                 $fotoHotel = $fotosHoteis[$hotel['nome']]
@@ -414,13 +360,13 @@ $imagem = $imagensDestinos[$destino['nome']]
                 <?php
                 $fotosPacotes = [
                     'Rio de Janeiro' =>
-                        'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=800',
+                        'https://th.bing.com/th/id/R.58c7cd07743a65337c18c919bcaa1fc5?rik=TJqBfegI01c7Gw&riu=http%3a%2f%2fwww.getsready.com%2fwp-content%2fuploads%2f2016%2f08%2fRio-de-Janeiro-an-amazing-part-in-brazil.jpg&ehk=Dx7YdRlKPvbF%2fRsGg%2fGXOhSNQyYcyiqFKpqr7IoS3s8%3d&risl=&pid=ImgRaw&r=0',
 
                     'Gramado' =>
-                        'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800',
+                        'https://d18m3re1tsq8hv.cloudfront.net/wp-content/uploads/2019/07/gramado-02.jpg',
 
                     'Porto Seguro' =>
-                        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'
+                        'https://todosdestinos.com/wp-content/uploads/2018/12/porto-seguro.jpg'
                 ];
 
                 $fotoPacote = $fotosPacotes[$pacote['destino']]
@@ -653,14 +599,20 @@ $imagem = $imagensDestinos[$destino['nome']]
     </div>
 </section>
 
-<footer class="bg-dark text-white py-4">
-    <div class="container text-center">
-        <p class="mb-0">
-            &copy; 2026 ExploreWorld — Projeto de Desenvolvimento de Sistemas
-        </p>
-    </div>
-</footer>
 
+<!-- FOOTER EXPLOREWORLD -->
+
+
+<?php require __DIR__ . '/includes/footer.php'; ?>
+
+
+<script>
+document.getElementById('formOfertas')?.addEventListener('submit', function(event) {
+    event.preventDefault();
+    document.getElementById('mensagemOfertas').textContent =
+        'O cadastro de ofertas estará disponível em breve.';
+});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/script.js"></script>
 </body>
