@@ -2,6 +2,47 @@
 <?php
 session_start();
 
+require_once __DIR__ . '/../config/conexao.php';
+
+$destinoBusca = trim($_GET['destino'] ?? '');
+
+$sql = "
+    SELECT
+        p.id,
+        p.titulo,
+        p.descricao,
+        p.duracao_dias,
+        p.preco_pessoa,
+        p.imagem,
+        d.nome AS destino,
+        d.estado
+    FROM pacotes p
+    INNER JOIN destinos d ON p.destino_id = d.id
+    WHERE 1 = 1
+";
+
+$parametros = [];
+
+if ($destinoBusca !== '') {
+    $sql .= "
+        AND (
+            d.nome LIKE :destino
+            OR p.titulo LIKE :titulo
+            OR d.estado LIKE :estado
+        )
+    ";
+
+    $parametros['destino'] = '%' . $destinoBusca . '%';
+    $parametros['titulo'] = '%' . $destinoBusca . '%';
+    $parametros['estado'] = '%' . $destinoBusca . '%';
+}
+
+$sql .= " ORDER BY p.id ASC";
+
+$consulta = $pdo->prepare($sql);
+$consulta->execute($parametros);
+$pacotes = $consulta->fetchAll();
+
 function escapar($valor)
 {
     return htmlspecialchars(
@@ -10,163 +51,179 @@ function escapar($valor)
         'UTF-8'
     );
 }
+
+$imagensPacotes = [
+    1 => 'https://th.bing.com/th/id/R.58c7cd07743a65337c18c919bcaa1fc5?rik=TJqBfegI01c7Gw&riu=http%3a%2f%2fwww.getsready.com%2fwp-content%2fuploads%2f2016%2f08%2fRio-de-Janeiro-an-amazing-part-in-brazil.jpg&ehk=Dx7YdRlKPvbF%2fRsGg%2fGXOhSNQyYcyiqFKpqr7IoS3s8%3d&risl=&pid=ImgRaw&r=0',
+
+    2 => 'https://d18m3re1tsq8hv.cloudfront.net/wp-content/uploads/2019/07/gramado-02.jpg',
+
+    3 => 'https://todosdestinos.com/wp-content/uploads/2018/12/porto-seguro.jpg',
+
+    4 => 'https://th.bing.com/th/id/R.6100de16c97e69cb3e07ceeea98a33d5?rik=umEU3xW7sCaR5g&pid=ImgRaw&r=0',
+
+    5 => 'https://uploads.grupodicas.com/2024/03/campos-do-jordao-panoramica-640x400.jpg',
+
+    6 => 'https://images.squarespace-cdn.com/content/v1/55f0284be4b031210ec90d65/1468628873300-Y6SGW4XF58VQ5840IOXY/AdobeStock_76769464+-+Paris+Skyline.jpeg'
+];
 ?>
 
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Pacotes Turísticos | ExploreWorld</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
     <link rel="stylesheet" href="assets/css/style.css">
+
     <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
+
 <body>
-
-
 
 <?php require __DIR__ . '/includes/navbar.php'; ?>
 
-
 <section class="pacotes-pagina">
+
     <div class="container py-5">
- 
-<div class="pacotes-cabecalho">
-    <h1>Explore nossos <span>pacotes turísticos</span></h1>
-    <p>Encontre experiências incríveis para sua próxima viagem.</p>
-</div>
 
-<div class="pacotes-busca">
-    <input
-        type="text"
-        id="buscarPacote"
-        class="form-control form-control-lg"
-        placeholder="🔍 Pesquisar pacote ou destino..."
-        aria-label="Pesquisar pacote ou destino"
-    >
-</div>
+        <div class="pacotes-cabecalho">
+            <h1>
+                Explore nossos
+                <span>pacotes turísticos</span>
+            </h1>
 
-
-    <div class="row g-4" id="listaPacotes">
-
-        <div class="col-md-4 pacote-card">
-            <div class="card h-100 shadow-sm">
-                <img src="https://th.bing.com/th/id/R.58c7cd07743a65337c18c919bcaa1fc5?rik=TJqBfegI01c7Gw&riu=http%3a%2f%2fwww.getsready.com%2fwp-content%2fuploads%2f2016%2f08%2fRio-de-Janeiro-an-amazing-part-in-brazil.jpg&ehk=Dx7YdRlKPvbF%2fRsGg%2fGXOhSNQyYcyiqFKpqr7IoS3s8%3d&risl=&pid=ImgRaw&r=0"
-                     class="card-img-top" alt="Paisagem do Rio de Janeiro">
-                <div class="card-body">
-                    <h5 class="card-title">Rio de Janeiro</h5>
-                    <p class="text-muted">Rio de Janeiro - RJ</p>
-                    <p>4 dias de viagem com hospedagem e passeio turístico.</p>
-                    <h5 class="text-primary">R$ 1.200 / pessoa</h5>
-                    <a href="reserva.php?tipo=pacote&id=1"
-                       class="btn btn-primary w-100">
-                        Ver pacote
-                    </a>
-                </div>
-            </div>
+            <p>
+                Encontre experiências incríveis
+                para sua próxima viagem.
+            </p>
         </div>
 
-        <div class="col-md-4 pacote-card">
-            <div class="card h-100 shadow-sm">
-                <img src="https://d18m3re1tsq8hv.cloudfront.net/wp-content/uploads/2019/07/gramado-02.jpg"
-                     class="card-img-top" alt="Paisagem turística">
-                <div class="card-body">
-                    <h5 class="card-title">Gramado</h5>
-                    <p class="text-muted">Gramado - RS</p>
-                    <p>3 dias de viagem com hospedagem e passeio pela cidade.</p>
-                    <h5 class="text-primary">R$ 950 / pessoa</h5>
-                    <a href="reserva.php?tipo=pacote&id=2"
-                       class="btn btn-primary w-100">
-                        Ver pacote
-                    </a>
-                </div>
-            </div>
+        <div class="pacotes-busca">
+            <input
+                type="text"
+                id="buscarPacote"
+                class="form-control form-control-lg"
+                placeholder="🔍 Pesquisar pacote ou destino..."
+                aria-label="Pesquisar pacote ou destino"
+            >
         </div>
 
-        <div class="col-md-4 pacote-card">
-            <div class="card h-100 shadow-sm">
-                <img src="https://todosdestinos.com/wp-content/uploads/2018/12/porto-seguro.jpg"
-                     class="card-img-top" alt="Praia tropical">
-                <div class="card-body">
-                    <h5 class="card-title">Porto Seguro</h5>
-                    <p class="text-muted">Porto Seguro - BA</p>
-                    <p>5 dias de viagem com hospedagem e atividades turísticas.</p>
-                    <h5 class="text-primary">R$ 1.500 / pessoa</h5>
-                    <a href="reserva.php?tipo=pacote&id=3"
-                       class="btn btn-primary w-100">
-                        Ver pacote
-                    </a>
-                </div>
+        <?php if ($destinoBusca !== ''): ?>
+
+            <div class="d-flex justify-content-between
+                        align-items-center mb-4 mt-4">
+
+                <p class="mb-0">
+                    Resultados para:
+                    <strong>
+                        <?= escapar($destinoBusca) ?>
+                    </strong>
+                </p>
+
+                <a href="pacotes.php"
+                   class="btn btn-outline-primary btn-sm">
+                    Limpar pesquisa
+                </a>
+
             </div>
+
+        <?php endif; ?>
+
+        <div class="row g-4" id="listaPacotes">
+
+            <?php foreach ($pacotes as $pacote): ?>
+
+                <?php
+                $imagem = $imagensPacotes[(int) $pacote['id']]
+                    ?? ($pacote['imagem'] ?: 
+                    'https://placehold.co/800x500?text=ExploreWorld');
+                ?>
+
+                <div class="col-md-4 pacote-card">
+
+                    <div class="card h-100 shadow-sm">
+
+                        <img
+                            src="<?= escapar($imagem) ?>"
+                            class="card-img-top"
+                            alt="<?= escapar($pacote['titulo']) ?>"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500?text=ExploreWorld';"
+                        >
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title">
+                                <?= escapar($pacote['titulo']) ?>
+                            </h5>
+
+                            <p class="text-muted">
+                                <?= escapar($pacote['destino']) ?>
+                                -
+                                <?= escapar($pacote['estado']) ?>
+                            </p>
+
+                            <p>
+                                <i class="bi bi-calendar-event"></i>
+
+                                <?= (int) $pacote['duracao_dias'] ?>
+                                dias de viagem
+                            </p>
+
+                            <p>
+                                <?= escapar($pacote['descricao']) ?>
+                            </p>
+
+                            <h5 class="text-primary">
+                                R$ <?= number_format(
+                                    (float) $pacote['preco_pessoa'],
+                                    2,
+                                    ',',
+                                    '.'
+                                ) ?>
+                                / pessoa
+                            </h5>
+
+                            <a
+                                href="reserva.php?tipo=pacote&id=<?= (int) $pacote['id'] ?>"
+                                class="btn btn-primary w-100 mt-auto"
+                            >
+                                Ver pacote
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
         </div>
 
-        <div class="col-md-4 pacote-card">
-            <div class="card h-100 shadow-sm">
-                <img src="https://th.bing.com/th/id/R.6100de16c97e69cb3e07ceeea98a33d5?rik=umEU3xW7sCaR5g&pid=ImgRaw&r=0"
-                     class="card-img-top" alt="Praia tropical">
-                <div class="card-body">
-                    <h5 class="card-title">Maceió</h5>
-                    <p class="text-muted">Alagoas - AL</p>
-                    <p>4 dias de viagem com hospedagem Destino famoso pelas praias e piscinas naturais.</p>
-                    <h5 class="text-primary">R$ 3.500 / pessoa</h5>
-                    <a href="reserva.php?tipo=pacote&id=4"
-                       class="btn btn-primary w-100">
-                        Ver pacote
-                    </a>
-                </div>
-            </div>
-        </div>
+        <p id="semPacotes"
+           class="text-center text-muted mt-4 <?= empty($pacotes) ? '' : 'd-none' ?>">
 
-        <div class="col-md-4 pacote-card">
-            <div class="card h-100 shadow-sm">
-                <img src="https://uploads.grupodicas.com/2024/03/campos-do-jordao-panoramica-640x400.jpg"
-                     class="card-img-top" alt="Praia tropical">
-                <div class="card-body">
-                    <h5 class="card-title">Campos do Jordão</h5>
-                    <p class="text-muted">Serra da Mantiqueira - SP</p>
-                    <p>6 dias de viagem com hospedagem Cidade turística conhecida pelo clima de montanha.</p>
-                    <h5 class="text-primary">R$ 3.200 / pessoa</h5>
-                    <a href="reserva.php?tipo=pacote&id=5"
-                       class="btn btn-primary w-100">
-                        Ver pacote
-                    </a>
-                </div>
-            </div>
-        </div>
+            Nenhum pacote encontrado.
 
-         <div class="col-md-4 pacote-card">
-            <div class="card h-100 shadow-sm">
-                <img src="https://images.squarespace-cdn.com/content/v1/55f0284be4b031210ec90d65/1468628873300-Y6SGW4XF58VQ5840IOXY/AdobeStock_76769464+-+Paris+Skyline.jpeg"
-                     class="card-img-top" alt="Praia tropical">
-                <div class="card-body">
-                    <h5 class="card-title">Paris</h5>
-                    <p class="text-muted">França - FRA</p>
-                    <p>7 dias de viagem com hospedagem Capital francesa conhecida pela Torre Eiffel e pelo Museu do Louvre.</p>
-                    <h5 class="text-primary">R$ 5.200 / pessoa</h5>
-                    <a href="reserva.php?tipo=pacote&id=6"
-                       class="btn btn-primary w-100">
-                        Ver pacote
-                    </a>
-                </div>
-            </div>
-        </div>
+        </p>
 
     </div>
 
-    <p id="semPacotes" class="text-center text-muted mt-4 d-none">
-        Nenhum pacote encontrado.
-    </p>
-        </div>
 </section>
-
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
 
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 <script src="assets/js/script.js"></script>
+
 </body>
 </html>

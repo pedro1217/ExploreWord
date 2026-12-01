@@ -101,3 +101,33 @@
         // permite que o formulário seja enviado ao PHP.
     });
 });
+
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const abas = document.querySelectorAll('.search-tab');
+    const formulario = document.getElementById('formBuscaViagem');
+
+    if (!formulario) return;
+
+    abas.forEach(function (aba) {
+
+        aba.addEventListener('click', function () {
+
+            abas.forEach(function (item) {
+                item.classList.remove('active');
+            });
+
+            aba.classList.add('active');
+
+            if (aba.dataset.search === 'hoteis') {
+                formulario.action = 'hoteis.php';
+            } else {
+                formulario.action = 'pacotes.php';
+            }
+
+        });
+
+    });
+
+});

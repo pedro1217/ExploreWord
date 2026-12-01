@@ -3,6 +3,8 @@
 session_start();
 require_once __DIR__ . '/../config/conexao.php';
 
+$destinoBusca = trim($_GET['destino'] ?? '');
+
 $sql = "
     SELECT
         h.id,
@@ -15,13 +17,34 @@ $sql = "
     FROM hoteis h
     INNER JOIN destinos d ON h.destino_id = d.id
     LEFT JOIN quartos q ON q.hotel_id = h.id
+    WHERE 1 = 1
+";
+
+$parametros = [];
+
+if ($destinoBusca !== '') {
+    $sql .= "
+        AND (
+            d.nome LIKE :destino
+            OR h.nome LIKE :hotel
+            OR d.estado LIKE :estado
+        )
+    ";
+
+    $parametros['destino'] = '%' . $destinoBusca . '%';
+    $parametros['hotel'] = '%' . $destinoBusca . '%';
+    $parametros['estado'] = '%' . $destinoBusca . '%';
+}
+
+$sql .= "
     GROUP BY
         h.id, h.nome, h.descricao, h.imagem,
         d.nome, d.estado
     ORDER BY h.id ASC
 ";
 
-$consulta = $pdo->query($sql);
+$consulta = $pdo->prepare($sql);
+$consulta->execute($parametros);
 $hoteis = $consulta->fetchAll();
 
 function escapar($valor) {
@@ -32,6 +55,7 @@ function escapar($valor) {
     );
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -68,6 +92,27 @@ function escapar($valor) {
         aria-label="Pesquisar hotel ou destino"
     >
 </div>
+
+
+<?php if ($destinoBusca !== ''): ?>
+
+    <div class="d-flex justify-content-between
+                align-items-center mb-4 mt-4">
+
+        <p class="mb-0">
+            Resultados para:
+            <strong><?= escapar($destinoBusca) ?></strong>
+        </p>
+
+        <a href="hoteis.php"
+           class="btn btn-outline-primary btn-sm">
+            Limpar pesquisa
+        </a>
+
+    </div>
+
+<?php endif; ?>
+
 
    
 <!-- Lista de hotéis -->
@@ -150,9 +195,10 @@ $imagem = $imagensHoteis[(int) $hotel['id']]
 
 </div>
 
-    <p id="semResultados" class="text-center text-muted mt-4 d-none">
-        Nenhum hotel encontrado.
-    </p>
+    <p id="semResultados"
+   class="text-center text-muted mt-4 <?= empty($hoteis) ? '' : 'd-none' ?>">
+    Nenhum hotel encontrado.
+</p>
         </div>
 </section>
 
