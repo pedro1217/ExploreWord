@@ -47,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | ExploreWorld</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -98,21 +99,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             >
                         </div>
 
-                        <div class="mb-4">
-                            <label for="senhaLogin" class="form-label">
-                                Senha
-                            </label>
+                        
+<div class="mb-4">
+    <label for="senhaLogin" class="form-label">
+        Senha
+    </label>
 
-                            <input
-                                type="password"
-                                id="senhaLogin"
-                                name="senha"
-                                class="form-control"
-                                placeholder="Digite sua senha"
-                                autocomplete="current-password"
-                                required
-                            >
-                        </div>
+    <div class="position-relative">
+        <input
+            type="password"
+            id="senhaLogin"
+            name="senha"
+            class="form-control pe-5"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            required
+        >
+
+        <button
+            type="button"
+            id="toggleSenha"
+            class="btn position-absolute top-50 end-0 translate-middle-y border-0 bg-transparent text-secondary"
+            aria-label="Mostrar senha"
+            aria-controls="senhaLogin"
+        >
+            <i class="bi bi-eye" id="iconeSenha"></i>
+        </button>
+    </div>
+</div>
+
 
                         <?php if ($mensagem !== ''): ?>
                             <div class="alert alert-danger">
@@ -146,6 +161,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 </main>
+
+
+<script>
+    const senhaLogin = document.getElementById('senhaLogin');
+    const toggleSenha = document.getElementById('toggleSenha');
+    const iconeSenha = document.getElementById('iconeSenha');
+
+    toggleSenha.addEventListener('click', function () {
+        const mostrar = senhaLogin.type === 'password';
+
+        senhaLogin.type = mostrar ? 'text' : 'password';
+
+        iconeSenha.classList.toggle('bi-eye', !mostrar);
+        iconeSenha.classList.toggle('bi-eye-slash', mostrar);
+
+        toggleSenha.setAttribute(
+            'aria-label',
+            mostrar ? 'Ocultar senha' : 'Mostrar senha'
+        );
+    });
+</script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/script.js"></script>

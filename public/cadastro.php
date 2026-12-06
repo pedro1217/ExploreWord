@@ -130,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
     >
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
@@ -244,51 +244,75 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         </div>
 
-                        <!-- SENHA -->
-                        <div class="mb-3">
+                        
+<!-- SENHA -->
+<div class="mb-3">
 
-                            <label
-                                for="senhaCadastro"
-                                class="form-label"
-                            >
-                                Senha
-                            </label>
+    <label for="senhaCadastro" class="form-label">
+        Senha
+    </label>
 
-                            <input
-                                type="password"
-                                id="senhaCadastro"
-                                name="senha"
-                                class="form-control"
-                                placeholder="Mínimo de 8 caracteres"
-                                autocomplete="new-password"
-                                minlength="8"
-                                required
-                            >
+    <div class="position-relative">
 
-                        </div>
+        <input
+            type="password"
+            id="senhaCadastro"
+            name="senha"
+            class="form-control pe-5"
+            placeholder="Mínimo de 8 caracteres"
+            autocomplete="new-password"
+            minlength="8"
+            required
+        >
 
-                        <!-- CONFIRMAR SENHA -->
-                        <div class="mb-4">
+        <button
+            type="button"
+            class="btn position-absolute top-50 end-0 translate-middle-y border-0 bg-transparent text-secondary toggle-senha"
+            data-target="senhaCadastro"
+            aria-label="Mostrar senha"
+            aria-controls="senhaCadastro"
+        >
+            <i class="bi bi-eye"></i>
+        </button>
 
-                            <label
-                                for="confirmarSenha"
-                                class="form-label"
-                            >
-                                Confirmar senha
-                            </label>
+    </div>
 
-                            <input
-                                type="password"
-                                id="confirmarSenha"
-                                name="confirmar_senha"
-                                class="form-control"
-                                placeholder="Digite sua senha novamente"
-                                autocomplete="new-password"
-                                minlength="8"
-                                required
-                            >
+</div>
 
-                        </div>
+<!-- CONFIRMAR SENHA -->
+<div class="mb-4">
+
+    <label for="confirmarSenha" class="form-label">
+        Confirmar senha
+    </label>
+
+    <div class="position-relative">
+
+        <input
+            type="password"
+            id="confirmarSenha"
+            name="confirmar_senha"
+            class="form-control pe-5"
+            placeholder="Digite sua senha novamente"
+            autocomplete="new-password"
+            minlength="8"
+            required
+        >
+
+        <button
+            type="button"
+            class="btn position-absolute top-50 end-0 translate-middle-y border-0 bg-transparent text-secondary toggle-senha"
+            data-target="confirmarSenha"
+            aria-label="Mostrar confirmação de senha"
+            aria-controls="confirmarSenha"
+        >
+            <i class="bi bi-eye"></i>
+        </button>
+
+    </div>
+
+</div>
+
 
                         <!-- BOTÃO -->
                         <button
@@ -312,6 +336,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
 </main>
+
+
+<script>
+    document.querySelectorAll('.toggle-senha').forEach(function (botao) {
+
+        botao.addEventListener('click', function () {
+
+            const campo = document.getElementById(
+                botao.dataset.target
+            );
+
+            const icone = botao.querySelector('i');
+
+            const mostrar = campo.type === 'password';
+
+            campo.type = mostrar ? 'text' : 'password';
+
+            icone.classList.toggle('bi-eye', !mostrar);
+            icone.classList.toggle('bi-eye-slash', mostrar);
+
+            const descricao = campo.id === 'confirmarSenha'
+                ? 'confirmação de senha'
+                : 'senha';
+
+            botao.setAttribute(
+                'aria-label',
+                (mostrar ? 'Ocultar ' : 'Mostrar ') + descricao
+            );
+
+        });
+
+    });
+</script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/script.js"></script>
