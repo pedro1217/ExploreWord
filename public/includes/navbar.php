@@ -1,12 +1,12 @@
 
 <?php
 // Inicia a sessão somente se ainda não estiver ativa.
-if (session_status() === PHP_SESSION_NONE) {
+    if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
 // Identifica a página atual.
-$paginaAtual = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    $paginaAtual = basename($_SERVER['SCRIPT_NAME'] ?? '');
 
 function navAtiva($pagina, $paginaAtual)
 {
@@ -100,9 +100,9 @@ function navAtiva($pagina, $paginaAtual)
                         <span class="nav-link">
                             Olá,
                             <?= htmlspecialchars(
-                                $_SESSION['usuario_nome'] ?? '',
-                                ENT_QUOTES,
-                                'UTF-8'
+    $_SESSION['usuario_nome'] ?? '',
+    ENT_QUOTES,
+    'UTF-8'
                             ) ?>!
                         </span>
                     </li>

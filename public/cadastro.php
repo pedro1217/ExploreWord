@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $nome,
                     $email,
                     $senhaHash
-                ]);
+                    ]);
 
                 $mensagem = 'Cadastro realizado com sucesso!';
                 $tipoMensagem = 'success';

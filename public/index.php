@@ -4,18 +4,15 @@ session_start();
 
 require_once __DIR__ . '/../config/conexao.php';
 
-
 $sql = "SELECT id, nome, estado, descricao, imagem
         FROM destinos
         WHERE id IN (1, 2, 3)
         ORDER BY id ASC";
 
-
 $consulta = $pdo->query($sql);
 $destinos = $consulta->fetchAll();
 
 /* HOTÉIS EM DESTAQUE */
-
 
 $sqlHoteis = "
     SELECT
@@ -42,13 +39,10 @@ $sqlHoteis = "
     ORDER BY h.id ASC
 ";
 
-
 $consultaHoteis = $pdo->query($sqlHoteis);
 $hoteisDestaque = $consultaHoteis->fetchAll();
 
-
 /* PACOTES TURÍSTICOS EM DESTAQUE */
-
 
 $sqlPacotes = "
     SELECT
@@ -68,10 +62,8 @@ $sqlPacotes = "
     LIMIT 3
 ";
 
-
 $consultaPacotes = $pdo->query($sqlPacotes);
 $pacotesDestaque = $consultaPacotes->fetchAll();
-
 
 function escapar($valor) {
     return htmlspecialchars(
@@ -173,20 +165,20 @@ function escapar($valor) {
 
                 <?php
                     $imagensDestinos = [
-                        'Rio de Janeiro' =>
-                            'https://media.timeout.com/images/105482246/image.jpg',
+    'Rio de Janeiro' =>
+    'https://media.timeout.com/images/105482246/image.jpg',
 
-                        'Gramado' =>
-                            'https://th.bing.com/th/id/R.290fec49f4ef5b10b0b6ec3b5bfeffca?rik=9pDEY3H2TwAhtw&pid=ImgRaw&r=0',
+    'Gramado' =>
+    'https://th.bing.com/th/id/R.290fec49f4ef5b10b0b6ec3b5bfeffca?rik=9pDEY3H2TwAhtw&pid=ImgRaw&r=0',
 
-                        'Porto Seguro' =>
-                            'https://imgmd.net/images/v1/guia/1704987/porto-seguro.jpg'
-                    ];
+    'Porto Seguro' =>
+    'https://imgmd.net/images/v1/guia/1704987/porto-seguro.jpg'
+];
 
 $imagem = $imagensDestinos[$destino['nome']]
-    ?? 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700';
+?? 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700';
 
-                ?>
+?>
 
                 <div class="col-lg-4 col-md-6">
                     <a
@@ -251,19 +243,19 @@ $imagem = $imagensDestinos[$destino['nome']]
 
                 <?php
                 $fotosHoteis = [
-                    'Copacabana Palace, A Belmond Hotel' =>
-                        'https://www.isouthamerica.com/wp-content/uploads/2020/09/belmond-copacabana-pool-1-1024x684.jpg',
+    'Copacabana Palace, A Belmond Hotel' =>
+    'https://www.isouthamerica.com/wp-content/uploads/2020/09/belmond-copacabana-pool-1-1024x684.jpg',
 
-                    'Casa da Montanha' =>
-                        'https://cafeviagem.com/wp-content/uploads/2018/09/hotel-casa-da-montanha-1.jpg',
+    'Casa da Montanha' =>
+    'https://cafeviagem.com/wp-content/uploads/2018/09/hotel-casa-da-montanha-1.jpg',
 
-                    'Best Western Shalimar Praia Hotel' =>
-                        'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/f8/8f/92/o-bw-shalimar-praia-hotel.jpg?w=1200&h=-1&s=1'
-                ];
+    'Best Western Shalimar Praia Hotel' =>
+    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/f8/8f/92/o-bw-shalimar-praia-hotel.jpg?w=1200&h=-1&s=1'
+];
 
-                $fotoHotel = $fotosHoteis[$hotel['nome']]
-                    ?? 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800';
-                ?>
+$fotoHotel = $fotosHoteis[$hotel['nome']]
+?? 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800';
+?>
 
                 <div class="col-lg-4 col-md-6">
                     <div class="card hotel-destaque-card h-100">
@@ -295,11 +287,11 @@ $imagem = $imagensDestinos[$destino['nome']]
                                         <?php if ($hotel['preco_diaria'] !== null): ?>
 
                                             R$ <?= number_format(
-                                                (float) $hotel['preco_diaria'],
-                                                2,
-                                                ',',
-                                                '.'
-                                            ) ?>
+    (float) $hotel['preco_diaria'],
+    2,
+    ',',
+    '.'
+) ?>
 
                                             <span>/ noite</span>
 
@@ -359,19 +351,19 @@ $imagem = $imagensDestinos[$destino['nome']]
 
                 <?php
                 $fotosPacotes = [
-                    'Rio de Janeiro' =>
-                        'https://th.bing.com/th/id/R.58c7cd07743a65337c18c919bcaa1fc5?rik=TJqBfegI01c7Gw&riu=http%3a%2f%2fwww.getsready.com%2fwp-content%2fuploads%2f2016%2f08%2fRio-de-Janeiro-an-amazing-part-in-brazil.jpg&ehk=Dx7YdRlKPvbF%2fRsGg%2fGXOhSNQyYcyiqFKpqr7IoS3s8%3d&risl=&pid=ImgRaw&r=0',
+    'Rio de Janeiro' =>
+    'https://th.bing.com/th/id/R.58c7cd07743a65337c18c919bcaa1fc5?rik=TJqBfegI01c7Gw&riu=http%3a%2f%2fwww.getsready.com%2fwp-content%2fuploads%2f2016%2f08%2fRio-de-Janeiro-an-amazing-part-in-brazil.jpg&ehk=Dx7YdRlKPvbF%2fRsGg%2fGXOhSNQyYcyiqFKpqr7IoS3s8%3d&risl=&pid=ImgRaw&r=0',
 
-                    'Gramado' =>
-                        'https://d18m3re1tsq8hv.cloudfront.net/wp-content/uploads/2019/07/gramado-02.jpg',
+    'Gramado' =>
+    'https://d18m3re1tsq8hv.cloudfront.net/wp-content/uploads/2019/07/gramado-02.jpg',
 
-                    'Porto Seguro' =>
-                        'https://todosdestinos.com/wp-content/uploads/2018/12/porto-seguro.jpg'
-                ];
+    'Porto Seguro' =>
+    'https://todosdestinos.com/wp-content/uploads/2018/12/porto-seguro.jpg'
+];
 
-                $fotoPacote = $fotosPacotes[$pacote['destino']]
-                    ?? 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=800';
-                ?>
+$fotoPacote = $fotosPacotes[$pacote['destino']]
+?? 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=800';
+?>
 
                 <div class="col-lg-4 col-md-6">
                     <div class="card pacote-destaque-card h-100">
@@ -404,11 +396,11 @@ $imagem = $imagensDestinos[$destino['nome']]
 
                                     <strong>
                                         R$ <?= number_format(
-                                            (float) $pacote['preco_pessoa'],
-                                            2,
-                                            ',',
-                                            '.'
-                                        ) ?>
+    (float) $pacote['preco_pessoa'],
+    2,
+    ',',
+    '.'
+) ?>
                                     </strong>
                                 </div>
 

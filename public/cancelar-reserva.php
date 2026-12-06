@@ -14,8 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Verifica o token de seguranÃ§a do formulÃ¡rio.
-$tokenRecebido = $_POST['csrf_token'] ?? '';
+// Verifica o token de seguranção do formulario.
+    $tokenRecebido = $_POST['csrf_token'] ?? '';
 
 if (
     !is_string($tokenRecebido) ||
@@ -23,7 +23,7 @@ if (
     !hash_equals($_SESSION['csrf_token'], $tokenRecebido)
 ) {
     http_response_code(403);
-    exit('SolicitaÃ§Ã£o invÃ¡lida.');
+    exit('Solicitação invalida.');
 }
 
 $reservaId = filter_var(
@@ -50,12 +50,12 @@ try {
     $consulta->execute([
         'reserva_id' => $reservaId,
         'usuario_id' => $usuarioId
-    ]);
+        ]);
 
     $_SESSION['mensagem_reserva'] =
         $consulta->rowCount() > 0
-        ? 'Reserva cancelada com sucesso!'
-        : 'NÃ£o foi possÃ­vel cancelar essa reserva.';
+    ? 'Reserva cancelada com sucesso!'
+    : 'Não foi possivel cancelar essa reserva.';
 
 } catch (PDOException $erro) {
     error_log($erro->getMessage());

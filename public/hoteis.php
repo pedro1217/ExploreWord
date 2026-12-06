@@ -126,9 +126,6 @@ function escapar($valor) {
                 <?php
                    
 
-
-
-
 $imagensHoteis = [
     1 => 'assets/img/hoteis/copacabana-palace.webp',
     2 => 'assets/img/hoteis/casa-da-montanha.jpg',
@@ -139,11 +136,9 @@ $imagensHoteis = [
 ];
 
 $imagem = $imagensHoteis[(int) $hotel['id']]
-    ?? 'assets/img/hoteis/hotel-padrao.jpg';
+?? 'assets/img/hoteis/hotel-padrao.jpg';
 
-
-
-                ?>
+?>
 
                 <img
                     src="<?= escapar($imagem) ?>"
@@ -171,9 +166,9 @@ $imagem = $imagensHoteis[(int) $hotel['id']]
                         <?php if ($hotel['preco_diaria'] !== null): ?>
                             R$
                             <?= number_format(
-                                (float) $hotel['preco_diaria'],
-                                2, ',', '.'
-                            ) ?>
+    (float) $hotel['preco_diaria'],
+    2, ',', '.'
+) ?>
                             / noite
                         <?php else: ?>
                             Preço indisponível

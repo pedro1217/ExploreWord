@@ -15,7 +15,6 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-
 function escapar($valor)
 {
     return htmlspecialchars(
@@ -25,7 +24,7 @@ function escapar($valor)
     );
 }
 
-// Identifica o hotel ou pacote selecionado.
+// Identifica o hotel ou pacote selecionado. //
 $tipo = $_GET['tipo'] ?? '';
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
@@ -40,10 +39,10 @@ if (
     $id < 1
 ) {
     $erroSelecao = 'Selecione um hotel ou pacote para continuar.';
-    } else {
+} else {
     if ($tipo === 'hotel') {
-    
-$sql = "
+
+        $sql = "
     SELECT
         h.id,
         h.nome AS titulo,
@@ -65,10 +64,10 @@ $sql = "
     ORDER BY q.id ASC
     LIMIT 1
 ";
-    
+
     } else {
-        
-$sql = "
+
+        $sql = "
     SELECT
         id,
         titulo,
@@ -84,24 +83,21 @@ $sql = "
 
     $opcaoSelecionada = $consulta->fetch(PDO::FETCH_ASSOC);
 
+    $imagemReserva = '';
 
+    if ($opcaoSelecionada) {
 
-$imagemReserva = '';
+        $imagens = [
+            1 => 'assets/img/hoteis/copacabana-palace.webp',
+            2 => 'assets/img/hoteis/casa-da-montanha.jpg',
+            3 => 'assets/img/hoteis/shalimar-praia.jpg',
+            4 => 'assets/img/hoteis/hotel-maceio.jpg',
+            5 => 'assets/img/hoteis/hotel-serra-estrela.jpg',
+            6 => 'assets/img/hoteis/hotel-le-bristol.webp'
+        ];
 
-if ($opcaoSelecionada) {
-
-    $imagens = [
-        1 => 'assets/img/hoteis/copacabana-palace.webp',
-        2 => 'assets/img/hoteis/casa-da-montanha.jpg',
-        3 => 'assets/img/hoteis/shalimar-praia.jpg',
-        4 => 'assets/img/hoteis/hotel-maceio.jpg',
-        5 => 'assets/img/hoteis/hotel-serra-estrela.jpg',
-        6 => 'assets/img/hoteis/hotel-le-bristol.webp'
-    ];
-
-    $imagemReserva = $imagens[(int) $id] ?? '';
-}
-
+        $imagemReserva = $imagens[(int) $id] ?? '';
+    }
 
     if (!$opcaoSelecionada) {
         $erroSelecao = 'Hotel ou pacote não encontrado.';
@@ -110,7 +106,7 @@ if ($opcaoSelecionada) {
 
 // Processa o formulário.
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $tokenRecebido = $_POST['csrf_token'] ?? '';
 
@@ -177,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($tipo === 'hotel') {
 
                     // Busca e bloqueia o quarto durante a transação.
-                    $consulta = $pdo->prepare(
+                        $consulta = $pdo->prepare(
                         'SELECT
                             id,
                             capacidade,
@@ -192,7 +188,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     $consulta->execute([
                         'hotel_id' => $id
-                    ]);
+                        ]);
 
                     $quarto = $consulta->fetch(PDO::FETCH_ASSOC);
 
@@ -211,7 +207,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $quartoId = (int) $quarto['id'];
 
                     // Verifica reservas nas mesmas datas.
-                    $consulta = $pdo->prepare(
+                        $consulta = $pdo->prepare(
                         "SELECT COALESCE(SUM(ir.quantidade), 0)
                          FROM itens_reserva ir
                          INNER JOIN reservas r
@@ -226,7 +222,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'quarto_id' => $quartoId,
                         'entrada' => $entrada,
                         'saida' => $saida
-                    ]);
+                        ]);
 
                     $reservados = (int) $consulta->fetchColumn();
 
@@ -254,7 +250,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
 
                     // Busca o pacote e seu preço.
-                    $consulta = $pdo->prepare(
+                        $consulta = $pdo->prepare(
                         'SELECT id, preco_pessoa
                          FROM pacotes
                          WHERE id = :id'
@@ -284,7 +280,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 // Salva a reserva.
-                $consulta = $pdo->prepare(
+                    $consulta = $pdo->prepare(
                     "INSERT INTO reservas
                      (
                         usuario_id,
@@ -313,12 +309,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'saida' => $saida,
                     'pessoas' => $pessoas,
                     'valor_total' => $valorTotal
-                ]);
+                    ]);
 
                 $reservaId = (int) $pdo->lastInsertId();
 
                 // Salva o quarto ou pacote escolhido.
-                $consulta = $pdo->prepare(
+                    $consulta = $pdo->prepare(
                     'INSERT INTO itens_reserva
                      (
                         reserva_id,
@@ -343,7 +339,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'pacote_id' => $pacoteId,
                     'quantidade' => $quantidadeItem,
                     'preco' => $precoUnitario
-                ]);
+                    ]);
 
                 $pdo->commit();
 
@@ -433,8 +429,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <span class="reserva-tipo-badge">
                 <?= $tipo === 'hotel'
-                    ? 'Hospedagem'
-                    : 'Pacote turístico' ?>
+? 'Hospedagem'
+: 'Pacote turístico' ?>
             </span>
 
             <h3>
@@ -506,11 +502,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <p class="mb-0">
                                     <strong>Valor da diária:</strong>
                                     R$ <?= number_format(
-                                        (float) $opcaoSelecionada['preco_diaria'],
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) ?>
+    (float) $opcaoSelecionada['preco_diaria'],
+    2,
+    ',',
+    '.'
+) ?>
                                 </p>
                             </div>
                         <?php endif; ?>
@@ -591,7 +587,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     class="form-control"
     min="1"
     max="<?= $tipo === 'hotel'
-        ? (int) ($opcaoSelecionada['capacidade'] ?? 1)
+? (int) ($opcaoSelecionada['capacidade'] ?? 1)
         : 20 ?>"
     value="1"
     required
@@ -652,8 +648,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <p class="text-muted">
                     <?= $tipo === 'hotel'
-                        ? 'Reserva de hospedagem'
-                        : 'Pacote turístico' ?>
+? 'Reserva de hospedagem'
+: 'Pacote turístico' ?>
                 </p>
 
                 <hr>
@@ -674,11 +670,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <p>
                         <strong>Valor da diária:</strong>
                         R$ <?= number_format(
-                            (float) $opcaoSelecionada['preco_diaria'],
-                            2,
-                            ',',
-                            '.'
-                        ) ?>
+    (float) $opcaoSelecionada['preco_diaria'],
+    2,
+    ',',
+    '.'
+) ?>
                     </p>
 
                 <?php else: ?>
@@ -686,11 +682,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <p>
                         <strong>Preço por pessoa:</strong>
                         R$ <?= number_format(
-                            (float) $opcaoSelecionada['preco_pessoa'],
-                            2,
-                            ',',
-                            '.'
-                        ) ?>
+    (float) $opcaoSelecionada['preco_pessoa'],
+    2,
+    ',',
+    '.'
+) ?>
                     </p>
 
                 <?php endif; ?>
@@ -700,7 +696,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     id="resumoCalculo"
     data-tipo="<?= escapar($tipo) ?>"
     data-preco="<?= $tipo === 'hotel'
-        ? (float) ($opcaoSelecionada['preco_diaria'] ?? 0)
+? (float) ($opcaoSelecionada['preco_diaria'] ?? 0)
         : (float) ($opcaoSelecionada['preco_pessoa'] ?? 0) ?>"
 >
     <hr>
@@ -708,8 +704,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="resumo-linha">
         <span id="resumoDescricao">
             <?= $tipo === 'hotel'
-                ? 'Selecione as datas'
-                : '1 pessoa' ?>
+? 'Selecione as datas'
+: '1 pessoa' ?>
         </span>
 
         <strong id="resumoSubtotal">—</strong>

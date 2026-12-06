@@ -142,9 +142,9 @@ $imagensPacotes = [
 
                 <?php
                 $imagem = $imagensPacotes[(int) $pacote['id']]
-                    ?? ($pacote['imagem'] ?: 
-                    'https://placehold.co/800x500?text=ExploreWorld');
-                ?>
+?? ($pacote['imagem'] ?:
+    'https://placehold.co/800x500?text=ExploreWorld');
+?>
 
                 <div class="col-md-4 pacote-card">
 
@@ -183,11 +183,11 @@ $imagensPacotes = [
 
                             <h5 class="text-primary">
                                 R$ <?= number_format(
-                                    (float) $pacote['preco_pessoa'],
-                                    2,
-                                    ',',
-                                    '.'
-                                ) ?>
+    (float) $pacote['preco_pessoa'],
+    2,
+    ',',
+    '.'
+) ?>
                                 / pessoa
                             </h5>
 

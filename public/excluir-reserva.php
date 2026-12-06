@@ -9,14 +9,13 @@ if (!isset($_SESSION['usuario_id'])) {
 
 require_once __DIR__ . '/../config/conexao.php';
 
-// Aceita somente requisiÃ§Ãµes POST.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: minhas_reservas.php');
     exit;
 }
 
-// ProteÃ§Ã£o contra CSRF.
-$tokenRecebido = $_POST['csrf_token'] ?? '';
+// Proteção contra CSRF.
+    $tokenRecebido = $_POST['csrf_token'] ?? '';
 
 if (
     !is_string($tokenRecebido) ||
@@ -24,11 +23,11 @@ if (
     !hash_equals($_SESSION['csrf_token'], $tokenRecebido)
 ) {
     http_response_code(403);
-    exit('SolicitaÃ§Ã£o invÃ¡lida.');
+    exit('Solicitação invaliva.');
 }
 
 // Valida o ID da reserva.
-$reservaId = filter_var(
+    $reservaId = filter_var(
     $_POST['reserva_id'] ?? null,
     FILTER_VALIDATE_INT
 );
@@ -45,7 +44,7 @@ try {
     $pdo->beginTransaction();
 
     // Bloqueia e verifica a reserva.
-    $consulta = $pdo->prepare(
+        $consulta = $pdo->prepare(
         'SELECT id, status
          FROM reservas
          WHERE id = :reserva_id
@@ -56,28 +55,28 @@ try {
     $consulta->execute([
         'reserva_id' => $reservaId,
         'usuario_id' => $usuarioId
-    ]);
+        ]);
 
     $reserva = $consulta->fetch(PDO::FETCH_ASSOC);
 
     if (!$reserva || $reserva['status'] !== 'cancelada') {
         throw new DomainException(
-            'Somente reservas canceladas podem ser exclui­das.'
+            'Somente reservas canceladas podem ser excluidas.'
         );
     }
 
     // Exclui primeiro os itens relacionados.
-    $consulta = $pdo->prepare(
+        $consulta = $pdo->prepare(
         'DELETE FROM itens_reserva
          WHERE reserva_id = :reserva_id'
     );
 
     $consulta->execute([
         'reserva_id' => $reservaId
-    ]);
+        ]);
 
     // Exclui a reserva principal.
-    $consulta = $pdo->prepare(
+        $consulta = $pdo->prepare(
         'DELETE FROM reservas
          WHERE id = :reserva_id
            AND usuario_id = :usuario_id
@@ -88,7 +87,7 @@ try {
         'reserva_id' => $reservaId,
         'usuario_id' => $usuarioId,
         'status' => 'cancelada'
-    ]);
+        ]);
 
     if ($consulta->rowCount() !== 1) {
         throw new RuntimeException(
@@ -99,7 +98,7 @@ try {
     $pdo->commit();
 
     $_SESSION['mensagem_reserva'] =
-        'Reserva exclui­da com sucesso!';
+        'Reserva excluida com sucesso!';
 
 } catch (DomainException $erro) {
 
@@ -118,7 +117,7 @@ try {
     error_log($erro->getMessage());
 
     $_SESSION['mensagem_reserva'] =
-        'Não foi possi­vel excluir a reserva.';
+        'Não foi possivel excluir a reserva.';
 }
 
 header('Location: minhas_reservas.php');

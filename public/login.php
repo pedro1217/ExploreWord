@@ -91,9 +91,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 placeholder="seuemail@exemplo.com"
                                 autocomplete="email"
                                 value="<?= htmlspecialchars(
-                                    $_POST['email'] ?? '',
-                                    ENT_QUOTES,
-                                    'UTF-8'
+    $_POST['email'] ?? '',
+    ENT_QUOTES,
+    'UTF-8'
                                 ) ?>"
                                 required
                             >
@@ -132,10 +132,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <?php if ($mensagem !== ''): ?>
                             <div class="alert alert-danger">
                                 <?= htmlspecialchars(
-                                    $mensagem,
-                                    ENT_QUOTES,
-                                    'UTF-8'
-                                ) ?>
+    $mensagem,
+    ENT_QUOTES,
+    'UTF-8'
+) ?>
                             </div>
                         <?php endif; ?>
 

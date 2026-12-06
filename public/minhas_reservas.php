@@ -15,7 +15,6 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-
 function escapar($valor)
 {
     return htmlspecialchars(
@@ -25,7 +24,7 @@ function escapar($valor)
     );
 }
 
-// Busca somente as reservas do usuário logado.
+// Busca somente as reservas do usuário logado. //
 $sql = "
     SELECT
         r.id,
@@ -56,7 +55,7 @@ $sql = "
 $consulta = $pdo->prepare($sql);
 $consulta->execute([
     'usuario_id' => $usuarioId
-]);
+    ]);
 
 $reservas = $consulta->fetchAll(PDO::FETCH_ASSOC);
 
@@ -156,11 +155,11 @@ function formatarData($data)
                                
 <?php
     $classeStatus = match ($reserva['status']) {
-        'pendente' => 'status-pendente',
-        'cancelada' => 'status-cancelada',
-        'confirmada' => 'status-confirmada',
-        default => 'status-padrao'
-    };
+    'pendente' => 'status-pendente',
+    'cancelada' => 'status-cancelada',
+    'confirmada' => 'status-confirmada',
+    default => 'status-padrao'
+};
 ?>
 
 <span class="reserva-status <?= $classeStatus ?>">
@@ -272,11 +271,11 @@ function formatarData($data)
                                     </small>
                                     <p class="fw-bold text-success mb-0">
                                         R$ <?= number_format(
-                                            (float) $reserva['valor_total'],
-                                            2,
-                                            ',',
-                                            '.'
-                                        ) ?>
+    (float) $reserva['valor_total'],
+    2,
+    ',',
+    '.'
+) ?>
                                     </p>
                                 </div>
 
