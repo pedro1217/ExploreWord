@@ -94,7 +94,6 @@ function escapar($valor) {
 <?php require __DIR__ . '/includes/navbar.php'; ?>
 
 
-<!-- HERO -->
 
 <section class="hero-rio">
     <div class="container hero-rio-content">
@@ -140,7 +139,7 @@ function escapar($valor) {
     </div>
 </section>
 
-<!-- DESTINOS POPULARES -->
+
 <section class="destinos-section">
     <div class="container">
 
@@ -222,7 +221,7 @@ $imagem = $imagensDestinos[$destino['nome']]
 </section>
 
 
-<!-- HOTÉIS EM DESTAQUE -->
+
 <section class="hoteis-destaque">
     <div class="container">
 
@@ -287,11 +286,11 @@ $fotoHotel = $fotosHoteis[$hotel['nome']]
                                         <?php if ($hotel['preco_diaria'] !== null): ?>
 
                                             R$ <?= number_format(
-    (float) $hotel['preco_diaria'],
-    2,
-    ',',
-    '.'
-) ?>
+                                              (float) $hotel['preco_diaria'],
+                                                  2,
+                                                     ',',
+                                                      '.'
+                                                        ) ?>
 
                                             <span>/ noite</span>
 
@@ -330,7 +329,7 @@ $fotoHotel = $fotosHoteis[$hotel['nome']]
 </section>
 
 
-<!-- PACOTES TURÍSTICOS EM DESTAQUE -->
+
 <section class="pacotes-destaque">
     <div class="container">
 
@@ -396,11 +395,11 @@ $fotoPacote = $fotosPacotes[$pacote['destino']]
 
                                     <strong>
                                         R$ <?= number_format(
-    (float) $pacote['preco_pessoa'],
-    2,
-    ',',
-    '.'
-) ?>
+                                        (float) $pacote['preco_pessoa'],
+                                              2,
+                                               ',',
+                                                 '.'
+                                                  ) ?>
                                     </strong>
                                 </div>
 
@@ -430,7 +429,7 @@ $fotoPacote = $fotosPacotes[$pacote['destino']]
 </section>
 
 
-<!-- PLANEJAMENTO POR ORÇAMENTO -->
+
 <section class="orcamento-section" id="planejar">
     <div class="container">
 
@@ -499,7 +498,7 @@ $fotoPacote = $fotosPacotes[$pacote['destino']]
 </section>
 
 
-<!-- SERVIÇOS -->
+
 <section class="container services-section py-5">
     <div class="text-center mb-5">
         <span class="section-label">EXPLORE NOSSAS OPÇÕES</span>
@@ -560,7 +559,7 @@ $fotoPacote = $fotosPacotes[$pacote['destino']]
     </div>
 </section>
 
-<!-- SOBRE -->
+
 <section id="sobre" class="about-section">
     <div class="container">
         <div class="row align-items-center g-4">
@@ -592,7 +591,7 @@ $fotoPacote = $fotosPacotes[$pacote['destino']]
 </section>
 
 
-<!-- FOOTER EXPLOREWORLD -->
+
 
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

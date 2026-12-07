@@ -167,17 +167,17 @@ if (
                                     Preço por pessoa:
                                     <strong>
                                         R$ <?= number_format(
-    (float) $pacote['preco_pessoa'],
-    2, ',', '.'
-) ?>
+                                         (float) $pacote['preco_pessoa'],
+                                               2, ',', '.'
+                                                  ) ?>
                                     </strong>
                                 </p>
 
                                 <h4 class="text-primary mt-3">
                                     Total: R$ <?= number_format(
-    (float) $pacote['valor_total'],
-    2, ',', '.'
-) ?>
+                                         (float) $pacote['valor_total'],
+                                              2, ',', '.'
+                                                ) ?>
                                 </h4>
 
                                 <a

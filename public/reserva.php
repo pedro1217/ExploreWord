@@ -104,7 +104,7 @@ if (
     }
 }
 
-// Processa o formulário.
+// Processa o formulário. //
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -172,7 +172,7 @@ if (
 
                 if ($tipo === 'hotel') {
 
-                    // Busca e bloqueia o quarto durante a transação.
+                    // Busca e bloqueia o quarto durante a transação. //
                         $consulta = $pdo->prepare(
                         'SELECT
                             id,
@@ -206,7 +206,7 @@ if (
 
                     $quartoId = (int) $quarto['id'];
 
-                    // Verifica reservas nas mesmas datas.
+                    // Verifica reservas nas mesmas datas. //
                         $consulta = $pdo->prepare(
                         "SELECT COALESCE(SUM(ir.quantidade), 0)
                          FROM itens_reserva ir
@@ -249,7 +249,7 @@ if (
 
                 } else {
 
-                    // Busca o pacote e seu preço.
+                    // Busca o pacote e seu preço. //
                         $consulta = $pdo->prepare(
                         'SELECT id, preco_pessoa
                          FROM pacotes
@@ -279,7 +279,7 @@ if (
                     $quantidadeItem = $pessoas;
                 }
 
-                // Salva a reserva.
+                // Salva a reserva. //
                     $consulta = $pdo->prepare(
                     "INSERT INTO reservas
                      (
@@ -313,7 +313,7 @@ if (
 
                 $reservaId = (int) $pdo->lastInsertId();
 
-                // Salva o quarto ou pacote escolhido.
+                // Salva o quarto ou pacote escolhido. //
                     $consulta = $pdo->prepare(
                     'INSERT INTO itens_reserva
                      (

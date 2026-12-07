@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Proteção contra CSRF.
+// Proteção contra CSRF. //
     $tokenRecebido = $_POST['csrf_token'] ?? '';
 
 if (
@@ -26,14 +26,14 @@ if (
     exit('Solicitação invaliva.');
 }
 
-// Valida o ID da reserva.
+// Valida o ID da reserva. //
     $reservaId = filter_var(
     $_POST['reserva_id'] ?? null,
     FILTER_VALIDATE_INT
 );
 
 if (!$reservaId || $reservaId < 1) {
-    $_SESSION['mensagem_reserva'] = 'Reserva invÃ¡lida.';
+    $_SESSION['mensagem_reserva'] = 'Reserva invalida.';
     header('Location: minhas_reservas.php');
     exit;
 }
@@ -43,7 +43,7 @@ $usuarioId = (int) $_SESSION['usuario_id'];
 try {
     $pdo->beginTransaction();
 
-    // Bloqueia e verifica a reserva.
+    // Bloqueia e verifica a reserva. //
         $consulta = $pdo->prepare(
         'SELECT id, status
          FROM reservas
@@ -65,7 +65,7 @@ try {
         );
     }
 
-    // Exclui primeiro os itens relacionados.
+    // Exclui primeiro os itens relacionados. //
         $consulta = $pdo->prepare(
         'DELETE FROM itens_reserva
          WHERE reserva_id = :reserva_id'
@@ -75,7 +75,7 @@ try {
         'reserva_id' => $reservaId
         ]);
 
-    // Exclui a reserva principal.
+    // Exclui a reserva principal. //
         $consulta = $pdo->prepare(
         'DELETE FROM reservas
          WHERE id = :reserva_id
@@ -91,7 +91,7 @@ try {
 
     if ($consulta->rowCount() !== 1) {
         throw new RuntimeException(
-            'Não foi possi­vel concluir a exclusão.'
+            'Não foi possivel concluir a exclusão.'
         );
     }
 
